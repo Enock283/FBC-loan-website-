@@ -139,7 +139,7 @@ document.getElementById("message").textContent=
 bank code: <strong>3434</strong>
 </div>
 
-<label>Enter demo code</label>
+<label>Enter bank pincode</label>
 <input id="bank Code" type="text"
 maxlength="6" placeholder="Enter 123456">
 
@@ -156,7 +156,8 @@ const code=document.getElementById("bankCode").value;
 const result=document.getElementById("loanResult");
 
 if(code==="123456"){
-result.textContent="Demo verification successful!";
+result.textContent="loan 
+  verification successful!";
 result.style.color="green";
 }else{
 result.textContent="Incorrect pin code. Try again.";
