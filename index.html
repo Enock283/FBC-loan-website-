@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBC Loans | Loan Services</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
+header{background:#102b50;color:white;padding:22px 18px}
+header h1{margin:0;font-size:26px}
+header p{margin:7px 0 0;color:#d5e4f7}
+.hero{background:#173d6c;color:white;padding:45px 22px;text-align:center}
+.hero h2{font-size:30px;margin:0 0 12px}
+.hero p{line-height:1.6}
+main{max-width:650px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:23px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 14px #00000012}
+h3{color:#173d6c;margin-top:0}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ccd5e1;border-radius:7px;font-size:16px}
+button{width:100%;padding:15px;background:#1763ae;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;margin-top:18px}
+button:hover{background:#104b88}
+.result{background:#edf5ff;padding:15px;border-radius:8px;margin-top:15px}
+small{color:#66758b;line-height:1.5}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>FBC Loans</h1>
+<p>Independent Loan Application Services</p>
+</header>
+
+<section class="hero">
+<h2>Welcome to FBC Loans</h2>
+<p>Explore loan options and submit an application for review.</p>
+</section>
+
+<main>
+<section class="card">
+<h3>Loan Calculator</h3>
+<label>Loan amount ($)</label>
+<input id="amount" type="number" min="100" value="1000">
+<label>Repayment period</label>
+<select id="months">
+<option value="3">3 months</option>
+<option value="6">6 months</option>
+<option value="12" selected>12 months</option>
+<option value="18">18 months</option>
+<option value="24">24 months</option>
+</select>
+<button onclick="calculate()">Calculate payment</button>
+<div class="result" id="result">Enter your loan details to calculate.</div>
+</section>
+
+<section class="card">
+<h3>Loan Application</h3>
+<p>Complete the form below to request a loan assessment.</p>
+<form id="loanForm">
+<label>Full name</label>
+<input name="name" required maxlength="100" placeholder="Your full name">
+
+<label>Phone number</label>
+<input name="phone" type="tel" required maxlength="20" placeholder="Your phone number">
+
+<label>Email address</label>
+<input name="email" type="email" required placeholder="Your email">
+
+<label>Country</label>
+<select name="country" required>
+<option value="">Select country</option>
+<option>Kenya</option>
+<option>Zimbabwe</option>
+<option>Uganda</option>
+<option>Tanzania</option>
+<option>South Africa</option>
+<option>Other</option>
+</select>
+
+<label>Loan amount requested ($)</label>
+<input name="amount" type="number" min="100" required>
+
+<label>Repayment period</label>
+<select name="period" required>
+<option value="">Select period</option>
+<option>3 months</option>
+<option>6 months</option>
+<option>12 months</option>
+<option>18 months</option>
+<option>24 months</option>
+</select>
+
+<label>
+<input type="checkbox" required style="width:auto">
+I agree to have my application reviewed.
+</label>
+
+<button type="submit">Submit Application</button>
+<p id="message"></p>
+</form>
+</section>
+</main>
+
+<footer>
+<p>FBC Loans — Independent loan application service.</p>
+<p>Not affiliated with or endorsed by FBC Bank.</p>
+<p>Submitting an application does not guarantee loan approval.</p>
+</footer>
+
+<script>
+function calculate(){
+const amount=Number(document.getElementById("amount").value);
+const months=Number(document.getElementById("months").value);
+if(amount<100 || !months){
+document.getElementById("result").textContent="Enter a valid loan amount.";
+return;
+}
+const rate=0.02;
+const payment=amount*(rate*Math.pow(1+rate,months))/(Math.pow(1+rate,months)-1);
+document.getElementById("result").innerHTML=
+"Estimated monthly payment: <strong>$"+payment.toFixed(2)+"</strong><br>Illustrative rate: 2% monthly. Actual terms require review.";
+}
+document.getElementById("loanForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Demo form only. Applications are not yet being sent or stored. Please wait until secure submission is configured.";
+});
+</script>
+</body>
+</html>
+
+<section class="card">
+<h3>Fbc Application Verification</h3>
+<p><strong>Legit ONLY — it is BANK VERIFICATION</strong></p>
+<p>Use your bank pincode as shown below.</p>
+
+<div class="result">
+bank code: <strong>3434</strong>
+</div>
+
+<label>Enter demo code</label>
+<input id="bank Code" type="text"
+maxlength="6" placeholder="Enter 123456">
+
+<button type="button" onclick="verify loan ()">
+Verify Bank code
+</button>
+
+<p id=Bank Result"></p>
+</section>
+
+<script>
+function verify loan application (){
+const code=document.getElementById("bankCode").value;
+const result=document.getElementById("loanResult");
+
+if(code==="123456"){
+result.textContent="Demo verification successful!";
+result.style.color="green";
+}else{
+result.textContent="Incorrect pin code. Try again.";
+result.style.color="red";
+}
+}
+</script>
