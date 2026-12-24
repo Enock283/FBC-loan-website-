@@ -121,15 +121,14 @@ const payment=amount*(rate*Math.pow(1+rate,months))/(Math.pow(1+rate,months)-1);
 document.getElementById("result").innerHTML=
 "Estimated monthly payment: <strong>$"+payment.toFixed(2)+"</strong><br>Illustrative rate: 2% monthly. Actual terms require review.";
 }
-document.getElementById("loanForm").addEventListener("submit",function(e){
-e.preventDefault();
+
 document.getElementById("loanForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    document.getElementById("submit").textContent =
+    document.getElementById("message").textContent =
         "loan application submitted successfully!";
 });
-;
+    
 
 </script>
 </body>
