@@ -1,90 +1,158 @@
-
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      success: false,
-      error: "Method not allowed"
-    });
-  }
-
-  try {
-    const {
-      name,
-      phone,
-      amount,
-      period,
-      BankPin,
-      verification Code
-    } = req.body || {};
-
-    if (!name || !phone || !amount || !period) {
-      return res.status(400).json({
-        success: false,
-        error: "Please complete all required fields."
-      });
-    }
-
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
-
-    if (!token || !chatId) {
-      return res.status(500).json({
-        success: false,
-        error: "Telegram configuration missing."
-      });
-    }
-
-    // Fixed fictional values; never forward user-entered PINs or OTPs.
-    const reference = "FBC-DEMO-" + Date.now();
-
-    const message = [
-      "🔔 NEW DEMO LOAN APPLICATION",
-      "",
-      "Applicant: " + String(name).slice(0, 100),
-      "Phone: " + String(phone).slice(0, 30),
-      "Loan Amount: " + String(amount).slice(0, 30),
-      "Period: " + String(period).slice(0, 30),
-      "",
-      "Demo PIN: 1234 (FICTIONAL)",
-      "Demo Code: 567890 (FICTIONAL)",
-      "",
-      "Reference: " + reference,
-      "⚠️ bank DATA ONLY"
-    ].join("\n");
-
-    const response = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || !result.ok) {
-      return res.status(502).json({
-        success: false,
-        error: "Telegram notification failed."
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      reference
-    });
-
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      error: "Unable to send notification."
-    });
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBC Loan Services</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7fb;
+ color:#172b4d;
 }
+header{
+ background:#063b78;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+nav{
+ background:#fff;
+ padding:16px;
+ text-align:center;
+}
+nav a{
+ color:#063b78;
+ margin:10px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hero{
+ background:#0754a0;
+ color:white;
+ padding:65px 20px;
+ text-align:center;
+}
+.hero h1{font-size:34px}
+.container{
+ max-width:750px;
+ margin:25px auto;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ box-shadow:0 3px 15px #ddd;
+ margin-bottom:20px;
+}
+input,select,button{
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border:1px solid #ccd5df;
+ border-radius:7px;
+}
+button{
+ background:#0754a0;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+footer{
+ background:#063b78;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+</style>
+</head>
+<body>
 
+<header>
+<h2>FBC LOAN SERVICES</h2>
+<p>Simple and transparent loan information</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#calculator">Calculator</a>
+<a href="#apply">Apply</a>
+</nav>
+
+<section class="hero" id="home">
+<h1>Welcome to FBC Loan Services</h1>
+<p>Explore loan options and calculate estimated repayments.</p>
+<a href="#apply" style="color:white">Explore Application</a>
+</section>
+
+<div class="container">
+
+<div class="card" id="calculator">
+<h2>Loan Calculator</h2>
+<label>Loan Amount</label>
+<input type="number" id="amount" placeholder="Enter amount">
+<label>Repayment Period (months)</label>
+<input type="number" id="months" placeholder="Enter months">
+<button onclick="calculate()">Calculate</button>
+<h3 id="result">Estimated monthly repayment: --</h3>
+</div>
+
+<div class="card" id="apply">
+<h2>Loan Application</h2>
+<form onsubmit="applyDemo(event)">
+<label>Full Name</label>
+<input required placeholder="Enter your name">
+
+<label>Phone Number</label>
+<input required type="tel" placeholder="Enter phone number">
+
+<label>Loan Amount</label>
+<input required type="number" placeholder="Enter amount">
+
+<label>Repayment Period</label>
+<select required>
+<option value="">Select period</option>
+<option>3 months</option>
+<option>6 months</option>
+<option>12 months</option>
+<option>24 months</option>
+</select>
+
+<button type="submit">Submit Demo Application</button>
+</form>
+<p id="message"></p>
+</div>
+
+<p style="font-size:12px;color:#666">
+Independent demonstration website. Not affiliated with or endorsed by any bank. No real loan applications or financial credentials are collected.
+</p>
+</div>
+
+<footer>
+<p>FBC Loan Services</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function calculate(){
+ const amount=Number(document.getElementById('amount').value);
+ const months=Number(document.getElementById('months').value);
+ if(amount<=0 || months<=0){
+ alert("Enter valid amounts and months");
+ return;
+ }
+ document.getElementById('result').innerText=
+ "Estimated monthly repayment: "+(amount/months).toFixed(2);
+}
+function applyDemo(e){
+ e.preventDefault();
+ document.getElementById('message').innerText=
+ "Demo submission successful. No application was sent.";
+}
+</script>
+</body>
+</html>
