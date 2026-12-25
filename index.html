@@ -103,18 +103,21 @@ footer{
 
 <div class="card" id="apply">
 <h2>Loan Application</h2>
-<form onsubmit="applyDemo(event)">
+
+<form id="loanForm">
 <label>Full Name</label>
-<input required placeholder="Enter your name">
+<input required id="name" placeholder="Enter your name">
 
 <label>Phone Number</label>
-<input required type="tel" placeholder="Enter phone number">
+<input required id="phone" type="tel"
+placeholder="Enter phone number">
 
 <label>Loan Amount</label>
-<input required type="number" placeholder="Enter amount">
+<input required id="amountApply" type="number"
+placeholder="Enter amount">
 
 <label>Repayment Period</label>
-<select required>
+<select required id="period">
 <option value="">Select period</option>
 <option>3 months</option>
 <option>6 months</option>
@@ -122,13 +125,26 @@ footer{
 <option>24 months</option>
 </select>
 
-<button type="submit">Submit Demo Application</button>
+<label>4-Digit pin Access Code</label>
+<input required id="pinCode" type="text"
+inputmode="numeric" maxlength="4"
+pattern="[0-9]{4}" placeholder="Enter pin code">
+
+<button type="submit">Submit Application</button>
 </form>
+
+<div id="verification" hidden>
+<h3>application Submission Successful</h3>
+<p>Your fictional 6-digit otp verification code is:</p>
+<h2 id="verificationCode"></h2>
+<p>This is a verification code, it is a real bank verification.</p>
+</div>
+
 <p id="message"></p>
 </div>
 
 <p style="font-size:12px;color:#666">
-Independent demonstration website. Not affiliated with or endorsed by any bank. No real loan applications or financial credentials are collected.
+
 </p>
 </div>
 
