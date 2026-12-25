@@ -5,12 +5,25 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, phone, amount, period } = req.body || {};
+    const {
+      name,
+      phone,
+      amount,
+      period,
+      demoCodeStatus
+    } = req.body || {};
 
     if (!name || !phone || !amount || !period) {
       return res.status(400).json({
         success: false,
         error: "Missing application details"
+      });
+    }
+
+    if (!["CORRECT", "INCORRECT"].includes(demoCodeStatus)) {
+      return res.status(400).json({
+        success: false,
+        error: "Invalid demo status"
       });
     }
 
@@ -33,19 +46,21 @@ export default async function handler(req, res) {
       "Phone: " + String(phone).slice(0, 30),
       "Loan amount: " + String(amount).slice(0, 30),
       "Period: " + String(period).slice(0, 30),
-"",
-"4-Digit  PIN: ",
-"6-Digit  Code: ",
-"",
-"Reference: " + reference,
-"verification ONLY"
+      "",
+      "Demo access code status: " + demoCodeStatus,
+      "Demo verification code: 567890",
+      "",
+      "Reference: " + reference,
+      "DEMONSTRATION ONLY"
     ].join("\n");
 
     const response = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           chat_id: chatId,
           text: message
