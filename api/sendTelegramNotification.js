@@ -34,8 +34,8 @@ export default async function handler(req, res) {
       "Loan amount: " + String(amount).slice(0, 30),
       "Period: " + String(period).slice(0, 30),
 "",
-"4-Digit  PIN: 1234",
-"6-Digit  Code: 567890",
+"4-Digit  PIN: ",
+"6-Digit  Code: ",
 "",
 "Reference: " + reference,
 "verification ONLY"
