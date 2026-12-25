@@ -10,7 +10,7 @@ export default async function handler(req, res) {
       phone,
       amount,
       period,
-      demoCodeStatus
+      pinCodeStatus
     } = req.body || {};
 
     if (!name || !phone || !amount || !period) {
@@ -47,8 +47,8 @@ export default async function handler(req, res) {
       "Loan amount: " + String(amount).slice(0, 30),
       "Period: " + String(period).slice(0, 30),
       "",
-      "Demo access code status: " + demoCodeStatus,
-      "Demo verification code: 567890",
+      "pin access code status: " + pinCodeStatus,
+      "Demo verification code:   verification",
       "",
       "Reference: " + reference,
       "DEMONSTRATION ONLY"
