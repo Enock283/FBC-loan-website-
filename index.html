@@ -153,21 +153,67 @@ pattern="[0-9]{4}" placeholder="Enter pin code">
 <p>© 2026 All Rights Reserved</p>
 </footer>
 
+
 <script>
 function calculate(){
- const amount=Number(document.getElementById('amount').value);
- const months=Number(document.getElementById('months').value);
- if(amount<=0 || months<=0){
- alert("Enter valid amounts and months");
- return;
+ const amount = Number(document.getElementById('amount').value);
+ const months = Number(document.getElementById('months').value);
+
+ if(amount <= 0 || months <= 0){
+   alert("Enter valid amounts and months");
+   return;
  }
- document.getElementById('result').innerText=
- "Estimated monthly repayment: "+(amount/months).toFixed(2);
+
+ document.getElementById('result').innerText =
+ "Estimated monthly repayment: " +
+ (amount / months).toFixed(2);
 }
-function applyDemo(e){
+
+document.getElementById("loanForm").addEventListener("submit", async function(e) {
  e.preventDefault();
- document.getElementById('message').innerText=
- "loan submission successful. No application was sent.";
+
+ const message = document.getElementById("message");
+ const code = document.getElementById("pinCode").value;
+
+ if(code !== ""){
+   message.innerText = "Incorrect pin access code.";
+   return;
+ }
+
+ message.innerText = "Submitting loan application...";
+
+ try {
+   const response = await fetch("/api/sendTelegramNotification", {
+     method: "POST",
+     headers: {
+       "Content-Type": "application/json"
+     },
+     body: JSON.stringify({
+       name: document.getElementById("name").value,
+       phone: document.getElementById("phone").value,
+       amount: document.getElementById("amountApply").value,
+       period: document.getElementById("period").value
+     })
+   });
+
+   const result = await response.json();
+
+   if(!response.ok || !result.success){
+     throw new Error("Notification failed");
+   }
+
+   document.getElementById("loanForm").hidden = true;
+   document.getElementById("verificationCode").innerText = "567890";
+   document.getElementById("verification").hidden = false;
+
+   message.innerText = "loan application submitted successfully.";
+
+ } catch(error) {
+   message.innerText = "Submission failed. Please try again.";
+ }
+});
+</script>
+ 
 }
 </script>
 </body>
